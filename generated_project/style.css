@@ -1,0 +1,141 @@
+/*
+    style.css – Calculator UI styling (copy of styles.css)
+    Implements responsive design, CSS variables, and component‑specific styles.
+*/
+
+:root {
+    --primary-bg: #f5f5f5;
+    --calc-bg: #ffffff;
+    --display-bg: #222222;
+    --display-color: #00ff00;
+    --btn-bg: #e0e0e0;
+    --btn-digit-bg: #fafafa;
+    --btn-operator-bg: #ff9500;
+    --btn-operator-color: #ffffff;
+    --btn-clear-bg: #ff3b30;
+    --btn-backspace-bg: #c7c7c7;
+    --btn-equals-bg: #34c759;
+    --btn-text-color: #000000;
+    --font-family: 'Segoe UI', Tahoma, Helvetica, Arial, sans-serif;
+    --display-font-size: 2rem;
+    --btn-font-size: 1.2rem;
+    --spacing: 8px;
+    --border-radius: 12px;
+    --max-width: 400px;
+}
+
+html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    background: var(--primary-bg);
+    font-family: var(--font-family);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.calculator {
+    background: var(--calc-bg);
+    max-width: var(--max-width);
+    width: 100%;
+    padding: var(--spacing);
+    border-radius: var(--border-radius);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing);
+    margin: var(--spacing);
+}
+
+/* Display container – gives a little bottom margin for spacing */
+.display-container {
+    margin-bottom: var(--spacing);
+}
+
+.display {
+    background: var(--display-bg);
+    color: var(--display-color);
+    font-size: var(--display-font-size);
+    text-align: right;
+    padding: var(--spacing);
+    border-radius: calc(var(--border-radius)/2);
+    overflow-x: auto;
+    overflow-y: hidden;
+    min-height: 2.5rem;
+    word-break: keep-all;
+}
+
+.buttons {
+    display: grid;
+    /* Five columns to match the HTML layout */
+    grid-template-columns: repeat(5, 1fr);
+    gap: var(--spacing);
+}
+
+.btn {
+    background: var(--btn-bg);
+    color: var(--btn-text-color);
+    font-size: var(--btn-font-size);
+    font-family: var(--font-family);
+    border: none;
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.1s ease, opacity 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 60px;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.btn:hover { filter: brightness(0.9); }
+.btn:focus { outline: 2px solid var(--btn-operator-bg); outline-offset: -2px; }
+.btn:active { transform: scale(0.97); }
+
+/* Digit buttons – default appearance */
+.btn[data-key]:not([data-key="C"]):not([data-key="←"]):not([data-key="+"]):not([data-key="-"]):not([data-key="*"]):not([data-key="/"]):not([data-key="="]) {
+    background: var(--btn-digit-bg);
+}
+
+/* Operator buttons */
+.btn[data-key="+"]:not(.btn-equals),
+.btn[data-key="-"]:not(.btn-equals),
+.btn[data-key="*"]:not(.btn-equals),
+.btn[data-key="/"]:not(.btn-equals) {
+    background: var(--btn-operator-bg);
+    color: var(--btn-operator-color);
+}
+
+/* Clear button */
+.btn[data-key="C"] {
+    background: var(--btn-clear-bg);
+    color: #ffffff;
+}
+
+/* Backspace button */
+.btn[data-key="←"] {
+    background: var(--btn-backspace-bg);
+}
+
+/* Equals button – spans the full width of the grid */
+.btn[data-key="="] {
+    background: var(--btn-equals-bg);
+    color: #ffffff;
+    grid-column: span 5;
+    font-weight: bold;
+}
+
+/* Fallback class‑based styles (kept for potential future use) */
+.btn-digit { background: var(--btn-digit-bg); }
+.btn-operator { background: var(--btn-operator-bg); color: var(--btn-operator-color); }
+.btn-clear { background: var(--btn-clear-bg); color: #ffffff; }
+.btn-backspace { background: var(--btn-backspace-bg); }
+.btn-equals { background: var(--btn-equals-bg); color: #ffffff; grid-column: span 5; }
+
+@media (max-width:480px) {
+    :root { --max-width:100%; --display-font-size:1.5rem; --btn-font-size:1rem; --spacing:6px; }
+    .calculator { padding: var(--spacing); }
+    .btn { height:48px; font-size: var(--btn-font-size); }
+}

@@ -1,0 +1,172 @@
+/*
+    styles.css – Calculator UI styling
+    Implements responsive design, CSS variables, and component‑specific styles.
+*/
+
+/* --------------------------------------------------------------------------
+   Root variables – centralised colour palette, sizing, and spacing.
+   -------------------------------------------------------------------------- */
+:root {
+    /* Colour palette */
+    --primary-bg: #f5f5f5;           /* Page background */
+    --calc-bg: #ffffff;            /* Calculator container background */
+    --display-bg: #222222;         /* Display “screen” background */
+    --display-color: #00ff00;      /* Display text colour (green‑like) */
+    --btn-bg: #e0e0e0;             /* Fallback button background */
+    --btn-digit-bg: #fafafa;       /* Digits (0‑9) */
+    --btn-operator-bg: #ff9500;    /* Operators (+, –, *, /) */
+    --btn-operator-color: #ffffff;
+    --btn-clear-bg: #ff3b30;       /* Clear (C) */
+    --btn-backspace-bg: #c7c7c7;   /* Backspace (⌫) */
+    --btn-equals-bg: #34c759;      /* Equals (=) */
+    --btn-text-color: #000000;     /* Default text colour */
+
+    /* Typography */
+    --font-family: 'Segoe UI', Tahoma, Helvetica, Arial, sans-serif;
+    --display-font-size: 2rem;
+    --btn-font-size: 1.2rem;
+
+    /* Layout & spacing */
+    --spacing: 8px;
+    --border-radius: 12px;
+    --max-width: 400px;            /* Fixed max‑width for the calculator */
+}
+
+/* --------------------------------------------------------------------------
+   Global page styling – centre the calculator vertically & horizontally.
+   -------------------------------------------------------------------------- */
+html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    background: var(--primary-bg);
+    font-family: var(--font-family);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* --------------------------------------------------------------------------
+   Calculator container – white background, rounded corners, subtle shadow.
+   -------------------------------------------------------------------------- */
+.calculator {
+    background: var(--calc-bg);
+    max-width: var(--max-width);
+    width: 100%;
+    padding: var(--spacing);
+    border-radius: var(--border-radius);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing);
+    margin: var(--spacing);
+}
+
+/* --------------------------------------------------------------------------
+   Display – mimics a calculator screen.
+   -------------------------------------------------------------------------- */
+.display {
+    background: var(--display-bg);
+    color: var(--display-color);
+    font-size: var(--display-font-size);
+    text-align: right;
+    padding: var(--spacing);
+    border-radius: calc(var(--border-radius) / 2);
+    overflow-x: auto;
+    overflow-y: hidden;
+    min-height: 2.5rem; /* Guarantees a visible area even when empty */
+    word-break: keep-all;
+}
+
+/* --------------------------------------------------------------------------
+   Buttons grid – CSS Grid layout with equal columns.
+   -------------------------------------------------------------------------- */
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--spacing);
+}
+
+/* --------------------------------------------------------------------------
+   Base button styling – shared across all button types.
+   -------------------------------------------------------------------------- */
+.btn {
+    background: var(--btn-bg);
+    color: var(--btn-text-color);
+    font-size: var(--btn-font-size);
+    font-family: var(--font-family);
+    border: none;
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.1s ease, opacity 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 60px; /* Fixed height for consistent tap targets */
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Hover & focus states – improve interactivity and accessibility */
+.btn:hover {
+    /* Slightly darken the button on hover */
+    filter: brightness(0.9);
+}
+
+.btn:focus {
+    outline: 2px solid var(--btn-operator-bg);
+    outline-offset: -2px;
+}
+
+.btn:active {
+    transform: scale(0.97);
+}
+
+/* --------------------------------------------------------------------------
+   Modifier classes – specific visual treatment per button role.
+   -------------------------------------------------------------------------- */
+.btn-digit {
+    background: var(--btn-digit-bg);
+}
+
+.btn-operator {
+    background: var(--btn-operator-bg);
+    color: var(--btn-operator-color);
+}
+
+.btn-clear {
+    background: var(--btn-clear-bg);
+    color: #ffffff;
+}
+
+.btn-backspace {
+    background: var(--btn-backspace-bg);
+}
+
+.btn-equals {
+    background: var(--btn-equals-bg);
+    color: #ffffff;
+    /* Make the equals button span two columns for a larger target */
+    grid-column: span 2;
+}
+
+/* --------------------------------------------------------------------------
+   Responsive adjustments – optimise for mobile devices (≤ 480px).
+   -------------------------------------------------------------------------- */
+@media (max-width: 480px) {
+    :root {
+        --max-width: 100%;
+        --display-font-size: 1.5rem;
+        --btn-font-size: 1rem;
+        --spacing: 6px;
+    }
+
+    .calculator {
+        padding: var(--spacing);
+    }
+
+    .btn {
+        height: 48px;
+        font-size: var(--btn-font-size);
+    }
+}
